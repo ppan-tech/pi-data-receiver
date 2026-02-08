@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.2</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.dshades.services</groupId>
+    <artifactId>pi-data-receiver</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>pi-data-receiver</name>
+    <description>pi-data-receiver</description>
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+    <properties>
+        <version>${project.version}</version> <!-- default version to artifacts -->
+        <java.version>17</java.version>
+        <spring-boot.version>4.0.1</spring-boot.version>
+        <maven.release.plugin.version>3.0.0-M1</maven.release.plugin.version>
+        <lombok.version>1.18.30</lombok.version>
+        <json.version>20230227</json.version>
+        <cxf.version>4.0.3</cxf.version>
+        <apache.maven-javadoc-plugin.version>3.4.0</apache.maven-javadoc-plugin.version>
+        <apache.maven-compiler-plugin.version>3.11.0</apache.maven-compiler-plugin.version>
+        <apache.maven-release-plugin.version>3.0.0-M1</apache.maven-release-plugin.version>
+        <apache.maven-dependency-plugin.version>3.5.0</apache.maven-dependency-plugin.version>
+        <apache.maven-ear-plugin.version>3.3.0</apache.maven-ear-plugin.version>
+        <apache.maven-war-plugin.version>3.4.0</apache.maven-war-plugin.version>
+        <apache.maven-jar-plugin.version>3.4.0</apache.maven-jar-plugin.version>
+        <apache.maven-resources-plugin.version>3.3.0</apache.maven-resources-plugin.version>
+        <apache.maven-scm-plugin.version>3.15.4</apache.maven-scm-plugin.version>
+        <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
+        <apache.maven-project-info-reports-plugin.version>3.3.0</apache.maven-project-info-reports-plugin.version>
+        <fasterxml.jackson.version>2.18.5</fasterxml.jackson.version>
+        <!--fasterxml.version>2.16.4</fasterxml.version-->
+        <cassaandr.driver.core.version>4.16.0</cassaandr.driver.core.version>
+        <json-path.version>2.9.0</json-path.version>
+        <jsoniter.version>1.6.14</jsoniter.version>
+        <log4j2.version>2.20.0</log4j2.version>
+        <jsoup.version>1.16.1</jsoup.version>
+        <babel.fish.client.version>1.5.0</babel.fish.client.version>
+        <springfox.version>3.0.0</springfox.version>
+    </properties>
+    <dependencies>
+
+    </dependencies>
+
+<dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter</artifactId>
+                <version>${spring-boot.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-test</artifactId>
+                <scope>test</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springfox</groupId>
+                <artifactId>springfox-swagger2</artifactId>
+                <version>${springfox.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springfox</groupId>
+                <artifactId>springfox-swagger-ui</artifactId>
+                <version>${springfox.version}</version>
+            </dependency>
+
+<!--            <dependency>-->
+<!--                <groupId>org.springframework.boot</groupId>-->
+<!--                <artifactId>spring-boot-devtools</artifactId>-->
+<!--                <scope>runtime</scope>-->
+<!--                <optional>true</optional>-->
+<!--            </dependency>-->
+<!--            <dependency>-->
+<!--                <groupId>org.projectlombok</groupId>-->
+<!--                <artifactId>lombok</artifactId>-->
+<!--                <optional>true</optional>-->
+<!--            </dependency>-->
+
+        </dependencies>
+</dependencyManagement>
+    <modules>
+        <module>common</module>
+        <module>domain</module>
+        <module>app</module>
+        <module>api</module>
+        <module>service</module>
+        <module>biz</module>
+
+    </modules>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.springframework.boot</groupId>
+                                <artifactId>spring-boot-configuration-processor</artifactId>
+                                <version>${spring-boot.version}</version>
+                            </path>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <excludes>
+                            <exclude>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                            </exclude>
+                        </excludes>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+    <distributionManagement>
+        <repository>
+            <id>nexus_dshades</id>
+            <url>http://nexus-dshades.com:8081/repository/dshades-maven-repo/</url>
+          <!--  <url>http://nexus-dshades.com:8081/repository/dshades-maven-mixed/</url>-->
+        </repository>
+    </distributionManagement>
+</project>

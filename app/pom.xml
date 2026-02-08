@@ -1,0 +1,53 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.dshades.services</groupId>
+        <artifactId>pi-data-receiver</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <groupId>com.dshades.services</groupId>
+    <artifactId>pi-data-receiver-app</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging> <!-- Default 'jar', can be omitted -->
+
+    <dependencies>
+        <!-- Add required dependencies, parent handles versioning -->
+       <!-- <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>-->
+        <!-- Add other starters as needed -->
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-spring-boot-starter-jaxrs</artifactId>
+            <version>${cxf.version}</version>
+        </dependency>
+
+        <!--pnp:added module dependency -->
+
+        <dependency>
+            <groupId>com.dshades.services</groupId>
+            <artifactId>pi-data-receiver-service</artifactId>
+            <version>${project.version}</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <!--tomcat:as provided -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,35 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.dshades.services</groupId>
+        <artifactId>pi-data-receiver</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <groupId>com.dshades.services</groupId>
+    <artifactId>pi-data-receiver-biz</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging> <!-- Default, can be omitted -->
+
+    <dependencies>
+        <!-- Add required dependencies, parent handles versioning -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.dshades.services</groupId>
+            <artifactId>pi-data-receiver-common</artifactId>
+            <version>1.0.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.dshades.services</groupId>
+            <artifactId>pi-data-receiver-domain</artifactId>
+            <version>${project.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <!-- Add other starters as needed -->
+    </dependencies>
+</project>
